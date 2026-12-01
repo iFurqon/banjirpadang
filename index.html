@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SIAGA PADANG: Arsitek Kota Tangguh</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET (100% OFFLINE SELF-CONTAINED STYLING)
+       Dirancang optimal untuk Papan Interaktif Digital (16:9) & Layar Sentuh
+       ========================================================================= */
+    :root {
+      --bg-app: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #f8fafc;
+
+      --navy: #1b365d;
+      --teal: #0d9488;
+      --cyan: #0284c7;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --rose: #e11d48;
+      --emerald: #10b981;
+      --violet: #7c3aed;
+
+      --zone-hulu: #15803d;
+      --zone-hulu-bg: #dcfce7;
+      --zone-tengah: #b45309;
+      --zone-tengah-bg: #fef3c7;
+      --zone-hilir: #0369a1;
+      --zone-hilir-bg: #e0f2fe;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.12);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.22);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.35);
+
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-light);
+    }
+
+    /* Main App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       TOP HEADER BAR
+       ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 16px;
+      background: linear-gradient(90deg, #0f172a 0%, #1b365d 55%, #0f2942 100%);
+      border-bottom: 2px solid rgba(251, 191, 36, 0.45);
+      min-height: 60px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .brand-text p {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* S-I-A-G-A Phase Switcher (Penanda Sintaks untuk Juri & Siswa) */
+    .siaga-tracker {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 4px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .siaga-pill {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .siaga-pill:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .siaga-pill.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    }
+
+    .siaga-pill .pill-label {
+      display: none;
+    }
+
+    .siaga-pill.active .pill-label {
+      display: inline;
+      font-weight: 800;
+    }
+
+    /* Right Controls + Budget Pill */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .budget-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      padding: 5px 12px;
+      border-radius: 12px;
+    }
+
+    .budget-pill .b-title {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .budget-pill .b-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.1;
+    }
+
+    .budget-pill.low {
+      border-color: #f59e0b;
+    }
+    .budget-pill.low .b-val {
+      color: #fbbf24;
+    }
+
+    .btn-top {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-top:hover {
+      background: #334155;
+      transform: translateY(-1px);
+    }
+
+    .btn-top:active {
+      transform: translateY(0);
+    }
+
+    .btn-top.btn-baseline {
+      background: linear-gradient(135deg, #be123c, #9f1239);
+      border-color: rgba(251, 113, 133, 0.5);
+    }
+    .btn-top.btn-baseline:hover {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+    }
+
+    .btn-top.btn-quiz {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      border-color: rgba(94, 234, 212, 0.45);
+    }
+    .btn-top.btn-quiz:hover {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+    }
+
+    /* =========================================================================
+       INTERACTIVE LANDSCAPE STAGE (CANVAS + FLOATING HUD + 9 TOUCH SLOTS)
+       ========================================================================= */
+    .stage-container {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 280px;
+      width: 100%;
+      background: #0c4a6e;
+      overflow: hidden;
+    }
+
+    #latarVideo,
+    #padangCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #latarVideo {
+      z-index: 0;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      background: #0c4a6e;
+    }
+
+    #padangCanvas {
+      z-index: 2;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Floating Top-of-Canvas Metrics HUD */
+    .metrics-hud {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      padding: 7px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-md);
+      z-index: 10;
+      width: min(760px, 94%);
+    }
+
+    .metric-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .metric-val {
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .metric-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      width: 30%;
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+    }
+
+    /* Zone Header Ribbons inside Stage */
+    .zone-ribbons {
+      position: absolute;
+      top: 64px;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      padding: 0 14px;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .zone-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(4px);
+    }
+
+    .zone-ribbon.hulu {
+      background: rgba(21, 128, 61, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(134, 239, 172, 0.6);
+    }
+    .zone-ribbon.tengah {
+      background: rgba(180, 83, 9, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(253, 230, 138, 0.6);
+    }
+    .zone-ribbon.hilir {
+      background: rgba(3, 105, 161, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.6);
+    }
+
+    /* Simulation Live Banner (Shown while storm is running) */
+    .sim-banner {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(190, 18, 60, 0.92);
+      color: #ffffff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 24px rgba(190, 18, 60, 0.55);
+      border: 2px solid #fda4af;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      animation: pulseBanner 1s infinite alternate;
+    }
+
+    .sim-banner.show {
+      display: flex;
+    }
+
+    @keyframes pulseBanner {
+      from { transform: translateX(-50%) scale(1); }
+      to { transform: translateX(-50%) scale(1.04); }
+    }
+
+    /* Interactive Slots Overlay Layer */
+    .slots-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    .map-slot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      width: 138px;
+      min-height: 62px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(5px);
+      border: 2px dashed rgba(248, 250, 252, 0.65);
+      border-radius: 14px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+    }
+
+    .map-slot:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      border-color: #fbbf24;
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    .map-slot.compatible-highlight {
+      border: 2.5px solid #fbbf24;
+      background: rgba(245, 158, 11, 0.25);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.35), 0 6px 18px rgba(0, 0, 0, 0.35);
+      animation: slotPulse 1.1s infinite ease-in-out;
+    }
+
+    @keyframes slotPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    .map-slot.drag-over {
+      transform: translate(-50%, -50%) scale(1.1);
+      border: 3px solid #38bdf8;
+      background: rgba(14, 165, 233, 0.38);
+    }
+
+    .map-slot.filled {
+      border-style: solid;
+      border-width: 2.5px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.38);
+    }
+
+    .map-slot.filled.zone-hulu { border-color: #16a34a; }
+    .map-slot.filled.zone-tengah { border-color: #d97706; }
+    .map-slot.filled.zone-hilir { border-color: #0284c7; }
+
+    .slot-empty-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.2;
+    }
+
+    .slot-empty-plus {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 2px;
+    }
+
+    .slot-card-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .slot-card-name {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .slot-card-tag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .tag-struktural { background: #dbeafe; color: #1d4ed8; }
+    .tag-nonstruktural { background: #ede9fe; color: #6d28d9; }
+    .tag-ekologis { background: #dcfce7; color: #15803d; }
+    .tag-pembangunan { background: #fef3c7; color: #b45309; }
+
+    .slot-remove-btn {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .slot-remove-btn:hover {
+      transform: scale(1.15);
+    }
+
+    /* =========================================================================
+       BOTTOM CONTROL DOCK (TABS + STRATEGY CARDS + EXECUTE SIMULATION)
+       ========================================================================= */
+    .control-dock {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 12px;
+      padding: 10px 16px 12px;
+      background: #0f172a;
+      border-top: 2px solid rgba(148, 163, 184, 0.25);
+      min-height: 205px;
+      max-height: 235px;
+      flex-shrink: 0;
+      z-index: 18;
+    }
+
+    .deck-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .zone-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .zone-tab {
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      background: #1e293b;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .zone-tab:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .zone-tab.active.tab-hulu {
+      background: #15803d;
+      border-color: #86efac;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.45);
+    }
+    .zone-tab.active.tab-tengah {
+      background: #b45309;
+      border-color: #fde68a;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.45);
+    }
+    .zone-tab.active.tab-hilir {
+      background: #0369a1;
+      border-color: #7dd3fc;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(3, 105, 161, 0.45);
+    }
+
+    .tab-count {
+      background: rgba(15, 23, 42, 0.45);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+    }
+
+    .deck-hint {
+      font-size: 0.73rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .deck-hint strong {
+      color: #fbbf24;
+    }
+
+    /* Cards Row */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      flex: 1;
+    }
+
+    .strategy-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 9px 10px;
+      border: 2.5px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      cursor: grab;
+      transition: all 0.18s ease;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .strategy-card:hover {
+      transform: translateY(-3px);
+      border-color: #38bdf8;
+      box-shadow: 0 8px 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .strategy-card:active {
+      cursor: grabbing;
+    }
+
+    .strategy-card.selected {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .strategy-card.placed-used {
+      opacity: 0.52;
+      background: #e2e8f0;
+      border-style: dashed;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-icon-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .card-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #0f172a;
+    }
+
+    .card-cost {
+      background: #0f172a;
+      color: #38bdf8;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      font-size: 0.69rem;
+      color: #475569;
+      line-height: 1.28;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .card-cat-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .card-status-txt {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #0284c7;
+    }
+
+    /* Right Execution Column */
+    .action-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: #1e293b;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .stat-mini {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .stat-mini .sm-lbl {
+      font-size: 0.62rem;
+      color: #94a3b8;
+      display: block;
+      text-transform: uppercase;
+    }
+
+    .stat-mini .sm-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .btn-simulate {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 10px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .btn-simulate:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.6);
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+    }
+
+    .btn-simulate:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-simulate:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-simulate small {
+      font-size: 0.66rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .btn-history {
+      width: 100%;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-history:hover:not(:disabled) {
+      background: rgba(14, 165, 233, 0.3);
+      color: #ffffff;
+    }
+
+    .btn-history:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       TOAST MESSAGE BOX (NO ALERT / CONFIRM)
+       ========================================================================= */
+    .toast-box {
+      position: fixed;
+      top: 72px;
+      right: 18px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #ffffff;
+      border-left: 5px solid #f59e0b;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      max-width: 350px;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-box.toast-error { border-left-color: #e11d48; }
+    .toast-box.toast-success { border-left-color: #10b981; }
+
+    /* =========================================================================
+       MODALS (REPORT / COMPARISON / WELCOME / QUIZ S vs N)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #ffffff;
+      color: #0f172a;
+      width: min(860px, 96vw);
+      max-height: 90vh;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head.status-tangguh { background: linear-gradient(135deg, #059669, #0d9488); }
+    .modal-head.status-siaga { background: linear-gradient(135deg, #d97706, #ea580c); }
+    .modal-head.status-darurat { background: linear-gradient(135deg, #be123c, #9f1239); }
+    .modal-head.status-navy { background: linear-gradient(135deg, #1b365d, #0f2942); }
+
+    .modal-head h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .modal-head p {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 12px 22px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-modal {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-modal-primary {
+      background: linear-gradient(135deg, #1b365d, #0284c7);
+      color: #ffffff;
+    }
+    .btn-modal-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-modal-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+    }
+
+    .btn-modal-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .btn-modal-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Report Score Cards */
+    .report-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .kpi-delta {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .delta-up { background: #dcfce7; color: #15803d; }
+    .delta-down { background: #ffe4e6; color: #be123c; }
+    .delta-flat { background: #e2e8f0; color: #475569; }
+
+    /* Spatial Diagnostic List */
+    .diag-box {
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 14px;
+      border-left: 5px solid #1b365d;
+    }
+
+    .diag-box h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1b365d;
+      margin-bottom: 8px;
+    }
+
+    .diag-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .diag-item {
+      font-size: 0.83rem;
+      line-height: 1.42;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+
+    .diag-item.good { border-left: 4px solid #10b981; }
+    .diag-item.warn { border-left: 4px solid #f59e0b; }
+    .diag-item.bad { border-left: 4px solid #e11d48; }
+
+    /* Comparison History Table */
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .history-table th {
+      background: #1b365d;
+      color: #ffffff;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .history-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .history-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Victory Badge Showcase */
+    .badge-award {
+      background: linear-gradient(135deg, #ecfdf5, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badge-medal {
+      font-size: 2.6rem;
+      line-height: 1;
+    }
+
+    /* Quiz Modal Styling (Fase A - Aksi Mitigasi Nyata) */
+    .quiz-case-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .quiz-step-tag {
+      display: inline-block;
+      background: #0d9488;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .quiz-opt-btn {
+      padding: 16px;
+      border-radius: 14px;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .quiz-opt-btn:hover {
+      transform: translateY(-2px);
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .quiz-opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #ffe4e6;
+      border-color: #e11d48;
+      color: #881337;
+    }
+
+    .quiz-explain {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border-left: 4px solid #0284c7;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      text-align: left;
+      display: none;
+    }
+
+    .quiz-explain.show {
+      display: block;
+    }
+
+    /* Welcome Grid */
+    .welcome-zones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .wz-card {
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+    .wz-card h4 { font-size: 0.88rem; margin-bottom: 4px; }
+    .wz-hulu { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .wz-tengah { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+    .wz-hilir { background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & SMALLER SCREENS)
+       ========================================================================= */
+    @media (max-width: 1120px) {
+      .siaga-tracker { display: none; }
+      .map-slot { width: 118px; min-height: 54px; padding: 4px 6px; }
+      .slot-card-name { font-size: 0.63rem; }
+      .control-dock { grid-template-columns: 1fr 225px; }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell { height: auto; min-height: 100vh; overflow-y: auto; }
+      html, body { overflow: auto; }
+      .stage-container { height: 420px; flex: none; }
+      .control-dock {
+        grid-template-columns: 1fr;
+        max-height: none;
+      }
+      .top-bar { flex-wrap: wrap; }
+      .report-kpis, .welcome-zones, .quiz-options { grid-template-columns: 1fr; }
+      .map-slot { width: 96px; min-height: 48px; }
+      .slot-card-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">🌊</div>
+        <div class="brand-text">
+          <h1>SIAGA PADANG: Arsitek Kota Tangguh</h1>
+          <p>Simulasi Tata Ruang &amp; Mitigasi Banjir Berbasis Sistem DAS (Hulu – Tengah – Hilir)</p>
+        </div>
+      </div>
+
+      <!-- Penanda Sintaks S-I-A-G-A (Dapat diklik guru saat pergantian fase) -->
+      <nav class="siaga-tracker" aria-label="Tahap Sintaks S-I-A-G-A">
+        <button class="siaga-pill active" data-phase="S" title="Simak Skenario Krisis">
+          <span>S</span><span class="pill-label">Simak Krisis</span>
+        </button>
+        <button class="siaga-pill" data-phase="I" title="Identifikasi Zona Risiko">
+          <span>I</span><span class="pill-label">Identifikasi</span>
+        </button>
+        <button class="siaga-pill" data-phase="A1" title="Atur Tata Ruang di Papan">
+          <span>A</span><span class="pill-label">Atur Ruang</span>
+        </button>
+        <button class="siaga-pill" data-phase="G" title="Gali Evaluasi Spasial">
+          <span>G</span><span class="pill-label">Gali Evaluasi</span>
+        </button>
+        <button class="siaga-pill" data-phase="A2" title="Aksi Mitigasi Nyata">
+          <span>A</span><span class="pill-label">Aksi Nyata</span>
+        </button>
+      </nav>
+
+      <!-- Budget & Classroom Quick Buttons -->
+      <div class="header-actions">
+        <div class="budget-pill" id="budgetPill" title="Sisa Anggaran Tata Ruang Kota Padang">
+          <div>
+            <span class="b-title">Anggaran APBD</span>
+            <span class="b-val" id="budgetDisplay">110 / 110 Poin</span>
+          </div>
+        </div>
+        <button class="btn-top btn-baseline" id="btnBaseline" title="Jalankan simulasi kondisi tanpa mitigasi (Fase S)">
+          ⚠️ Baseline
+        </button>
+        <button class="btn-top btn-quiz" id="btnQuiz" title="Buka Kuis Kilat Struktural vs Non-Struktural (Fase A)">
+          🃏 Kuis S/N
+        </button>
+        <button class="btn-top" id="btnReset" title="Kosongkan semua slot untuk redesain">
+          🔄 Reset
+        </button>
+        <button class="btn-top" id="btnMute" title="Aktif/Nonaktifkan Efek Suara">
+          🔊
+        </button>
+        <button class="btn-top" id="btnGuide" title="Panduan Misi">
+          ❓
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN INTERACTIVE STAGE ==================== -->
+    <main class="stage-container" id="stageContainer">
+      <!-- Latar video menggantikan gambar latar, sementara semua lapisan UI tetap utuh -->
+      <video id="latarVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="assets/latar.mp4" type="video/mp4">
+      </video>
+
+      <!-- Lapisan transparan untuk hujan, banjir, intervensi, dan efek simulasi -->
+      <canvas id="padangCanvas"></canvas>
+
+      <!-- Floating 3-Indicator Real-Time HUD -->
+      <section class="metrics-hud" aria-label="Indikator Ketahanan Banjir Real-Time">
+        <div class="metric-item">
+          <div class="metric-head">
+            <span>🌲 Daya Serap Hulu</span>
+            <span class="metric-val" id="valHulu">25%</span>
+          </div>
+          <div class="metric-bar-bg">
+            <div class="metric-bar-fill" id="barHulu" style="width: 25%; background: #e11d48;"></div>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-head">
+            <span>🏙️ Kapasitas Drainase</span>
+            <span class="metric-val" id="valDrainase">28%</span>
+          </div>
+          <div class="metric-bar-bg">
+            <div class="metric-bar-fill" id="barDrainase" style="width: 28%; background: #e11d48;"></div>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-head">
+            <span>🛡️ Keselamatan Warga</span>
+            <span class="metric-val" id="valSafety">30%</span>
+          </div>
+          <div class="metric-bar-bg">
+            <div class="metric-bar-fill" id="barSafety" style="width: 30%; background: #e11d48;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Zone Header Ribbons -->
+      <div class="zone-ribbons">
+        <div class="zone-ribbon hulu">⛰️ ZONA 1: HULU (Bukit Barisan • Pauh–Kuranji)</div>
+        <div class="zone-ribbon tengah">🏘️ ZONA 2: TENGAH (Kota Padang • Nanggalo–Air Tawar)</div>
+        <div class="zone-ribbon hilir">🌊 ZONA 3: HILIR (Muara Batang Arau • Pantai Padang)</div>
+      </div>
+
+      <!-- Storm Active Alert Banner -->
+      <div class="sim-banner" id="simBanner">
+        <span>⛈️</span>
+        <span id="simBannerText">SIMULASI HUJAN EKSTREM 4 JAM + PASANG SAMUDRA HINDIA BERLANGSUNG...</span>
+      </div>
+
+      <!-- 9 Interactive Touch/Drop Slots positioned over Padang Map -->
+      <div class="slots-layer" id="slotsLayer"></div>
+    </main>
+
+    <!-- ==================== BOTTOM STRATEGY DECK & EXECUTION DOCK ==================== -->
+    <section class="control-dock" aria-label="Dek Strategi Mitigasi">
+      <div class="deck-area">
+        <div class="deck-header">
+          <div class="zone-tabs" role="tablist">
+            <button class="zone-tab tab-hulu active" data-zone="hulu" role="tab">
+              ⛰️ Tim Hulu <span class="tab-count" id="countHulu">0/3</span>
+            </button>
+            <button class="zone-tab tab-tengah" data-zone="tengah" role="tab">
+              🏙️ Tim Tengah <span class="tab-count" id="countTengah">0/3</span>
+            </button>
+            <button class="zone-tab tab-hilir" data-zone="hilir" role="tab">
+              🌊 Tim Hilir <span class="tab-count" id="countHilir">0/3</span>
+            </button>
+          </div>
+          <div class="deck-hint" id="deckHint">
+            💡 <strong>Cara Pasang:</strong> Seret kartu ke peta, atau <strong>Ketuk Kartu → Ketuk Slot</strong>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid"></div>
+      </div>
+
+      <aside class="action-panel">
+        <div class="summary-stats">
+          <div class="stat-mini">
+            <span class="sm-lbl">Struktural</span>
+            <span class="sm-val" id="statStruk">0</span>
+          </div>
+          <div class="stat-mini">
+            <span class="sm-lbl">Non-Struktural</span>
+            <span class="sm-val" id="statNonStruk">0</span>
+          </div>
+        </div>
+
+        <button class="btn-simulate" id="btnSimulate">
+          <span>⛈️ UJI HUJAN EKSTREM</span>
+          <small>+ PASANG AIR LAUT SAMUDRA HINDIA</small>
+        </button>
+
+        <button class="btn-history" id="btnHistory" disabled>
+          📊 Lihat Laporan &amp; Perbandingan Uji (0)
+        </button>
+      </aside>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-box" id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- ==================== MODAL 1: WELCOME / BRIEFING MISI ==================== -->
+  <div class="modal-backdrop open" id="welcomeModal">
+    <div class="modal-card">
+      <div class="modal-head status-navy">
+        <div>
+          <h2>🌊 Misi SIAGA PADANG: Arsitek Kota Tangguh</h2>
+          <p>Simulasi Interaktif Mitigasi Banjir Kota Padang (Model S-I-A-G-A)</p>
+        </div>
+        <button class="modal-close" data-close="welcomeModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.9rem; line-height:1.5; color:#334155;">
+          <strong>Skenario Krisis:</strong> Kota Padang diprediksi diguyur <strong>hujan ekstrem selama 4 jam</strong> dari lereng Bukit Barisan bersamaan dengan <strong>pasang tinggi Samudra Hindia</strong>. Dengan anggaran terbatas <strong>110 Poin APBD</strong>, rancang tata ruang terbaik lintas wilayah agar Kota Padang terbebas dari banjir parah!
+        </p>
+
+        <div class="welcome-zones">
+          <div class="wz-card wz-hulu">
+            <h4>⛰️ Tim Hulu (Bukit Barisan)</h4>
+            Bertugas menjaga daya serap lereng dan menahan puncak debit limpasan air sebelum turun ke perkotaan.
+          </div>
+          <div class="wz-card wz-tengah">
+            <h4>🏙️ Tim Tengah (Kota Padang)</h4>
+            Bertugas mengelola drainase, ruang resapan, serta menertibkan sempadan sungai dan perilaku sampah.
+          </div>
+          <div class="wz-card wz-hilir">
+            <h4>🌊 Tim Hilir (Pantai Padang)</h4>
+            Bertugas menghadapi pertemuan aliran sungai dan dorongan pasang air laut di muara pesisir.
+          </div>
+        </div>
+
+        <div class="diag-box">
+          <h3>🔑 Kunci Strategi Geografis:</h3>
+          <ul class="diag-list">
+            <li class="diag-item good"><strong>Pendekatan Kompleks Wilayah:</strong> Ketiga zona saling terhubung! Kelemahan di Hulu atau Hilir akan berdampak langsung membanjiri Zona Tengah.</li>
+            <li class="diag-item warn"><strong>Sinergi Struktural &amp; Non-Struktural:</strong> Mengandalkan infrastruktur beton semata tidak cukup—padukan dengan regulasi, peringatan dini, dan edukasi warga!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-modal btn-modal-amber" id="btnStartBaseline">⚠️ Mulai dengan Demo Baseline (Fase S)</button>
+        <button class="btn-modal btn-modal-primary" data-close="welcomeModal">🚀 Masuk ke Peta Tata Ruang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: LAPORAN HASIL & PERBANDINGAN UJI ==================== -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-card">
+      <div class="modal-head status-siaga" id="reportHeader">
+        <div>
+          <h2 id="reportTitle">📊 Hasil Uji Simulasi Banjir Kota Padang</h2>
+          <p id="reportSubtitle">Analisis Spasial Sistem DAS Hulu – Tengah – Hilir</p>
+        </div>
+        <button class="modal-close" data-close="reportModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Victory Badge (Hidden unless Tangguh) -->
+        <div class="badge-award" id="victoryBadge" style="display:none;">
+          <div class="badge-medal">🏆</div>
+          <div>
+            <strong style="font-size:1rem; color:#065f46;">LENCANA DIRAIH: TIM ARSITEK PADANG TANGGUH!</strong>
+            <p style="font-size:0.82rem; color:#334155; margin-top:2px;">
+              Sinergi mitigasi Struktural, Ekologis, dan Non-Struktural lintas Hulu–Tengah–Hilir berhasil meredam hujan ekstrem sekaligus pasang Samudra Hindia!
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 KPI Cards with Delta vs Previous Attempt -->
+        <div class="report-kpis" id="reportKpis"></div>
+
+        <!-- Spatial Diagnostics & Interelasi Explanation -->
+        <div class="diag-box">
+          <h3>🧭 Evaluasi Spasial &amp; Prinsip Interelasi (Bahan Diskusi Fase G):</h3>
+          <ul class="diag-list" id="reportDiagnostics"></ul>
+        </div>
+
+        <!-- History Comparison Table -->
+        <div id="historySection" style="display:none;">
+          <h3 style="font-size:0.88rem; font-weight:800; color:#1b365d; margin-bottom:6px;">📈 Perbandingan Riwayat Uji (Perkembangan Redesain):</h3>
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Uji Ke-</th>
+                <th>APBD</th>
+                <th>Daya Serap</th>
+                <th>Drainase</th>
+                <th>Keselamatan</th>
+                <th>Status Kota</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-modal btn-modal-secondary" id="btnOpenQuizFromReport">🃏 Lanjut ke Kuis Kilat S/N (Fase A)</button>
+        <button class="btn-modal btn-modal-primary" data-close="reportModal">🛠️ Redesain Tata Ruang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: KUIS KILAT STRUKTURAL vs NON-STRUKTURAL (FASE A) ==================== -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="modal-card">
+      <div class="modal-head status-navy">
+        <div>
+          <h2>🃏 Cek Paham Kilat: Mitigasi Struktural (S) vs. Non-Struktural (N)</h2>
+          <p>Fase A (Aksi Mitigasi Nyata) — Siswa mengangkat kartu S atau N sebelum jawaban dibuka!</p>
+        </div>
+        <button class="modal-close" data-close="quizModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="quiz-case-box">
+          <span class="quiz-step-tag" id="quizStepTag">KASUS 1 DARI 3</span>
+          <div class="quiz-question" id="quizQuestion"></div>
+          <div class="quiz-options">
+            <button class="quiz-opt-btn" id="quizOptS" data-ans="S">
+              <span style="font-size:1.4rem;">🏗️ KARTU S</span>
+              <span>Mitigasi STRUKTURAL</span>
+              <small style="font-weight:600; color:#64748b;">(Rekayasa fisik / infrastruktur)</small>
+            </button>
+            <button class="quiz-opt-btn" id="quizOptN" data-ans="N">
+              <span style="font-size:1.4rem;">📜 KARTU N</span>
+              <span>Mitigasi NON-STRUKTURAL</span>
+              <small style="font-weight:600; color:#64748b;">(Regulasi, edukasi, peringatan dini)</small>
+            </button>
+          </div>
+          <div class="quiz-explain" id="quizExplain"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-modal btn-modal-secondary" id="btnQuizPrev">⬅️ Sebelumnya</button>
+        <button class="btn-modal btn-modal-primary" id="btnQuizNext">Kasus Berikutnya ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       SIAGA PADANG: ARSITEK KOTA TANGGUH — CORE GAME ENGINE & SIMULATION LOGIC
+       ========================================================================= */
+
+    /**
+     * 1. SOUND ENGINE (Web Audio API Procedural Audio — 100% Offline, No BGM)
+     * Hanya memainkan efek suara taktis (klik, pasang, hujan/gelombang, hasil)
+     * agar diskusi kelas dan suara guru/siswa tetap terdengar jernih oleh juri.
+     */
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      stormNodes: null,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.12, delay = 0) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {
+          // Graceful fallback if audio context blocked
+        }
+      },
+
+      click() {
+        this.playTone(580, 'triangle', 0.06, 0.09);
+      },
+
+      place() {
+        this.playTone(440, 'sine', 0.09, 0.12, 0);
+        this.playTone(660, 'sine', 0.12, 0.12, 0.06);
+      },
+
+      remove() {
+        this.playTone(360, 'triangle', 0.08, 0.09, 0);
+        this.playTone(250, 'triangle', 0.09, 0.08, 0.05);
+      },
+
+      error() {
+        this.playTone(200, 'sawtooth', 0.14, 0.09, 0);
+        this.playTone(170, 'sawtooth', 0.16, 0.08, 0.1);
+      },
+
+      success() {
+        this.playTone(523.25, 'triangle', 0.15, 0.13, 0);
+        this.playTone(659.25, 'triangle', 0.15, 0.13, 0.11);
+        this.playTone(783.99, 'triangle', 0.18, 0.14, 0.22);
+        this.playTone(1046.5, 'triangle', 0.35, 0.15, 0.34);
+      },
+
+      warning() {
+        this.playTone(392, 'sine', 0.18, 0.12, 0);
+        this.playTone(349.23, 'sine', 0.24, 0.12, 0.18);
+      },
+
+      startStorm(durationSec = 5.2) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          this.stopStorm();
+
+          // White noise buffer filtered to sound like rain + ocean rush
+          const bufferSize = this.ctx.sampleRate * 2;
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            output[i] = Math.random() * 2 - 1;
+          }
+
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          whiteNoise.loop = true;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 950;
+          filter.Q.value = 0.7;
+
+          const gain = this.ctx.createGain();
+          const now = this.ctx.currentTime;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.085, now + 0.6);
+          gain.gain.setValueAtTime(0.085, now + Math.max(0.8, durationSec - 0.8));
+          gain.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+
+          whiteNoise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          whiteNoise.start(now);
+          whiteNoise.stop(now + durationSec + 0.1);
+
+          this.stormNodes = { whiteNoise, gain };
+        } catch (e) {
+          // Ignore audio errors
+        }
+      },
+
+      stopStorm() {
+        if (this.stormNodes) {
+          try {
+            this.stormNodes.whiteNoise.stop();
+          } catch (e) {}
+          this.stormNodes = null;
+        }
+      }
+    };
+
+    /**
+     * 2. DATA MODEL: ZONA, SLOT PETA, KARTU STRATEGI & KUIS KILAT
+     */
+    const MAX_BUDGET = 110;
+
+    // 9 Slot Strategis pada Penampang Spasial Kota Padang (posisi dalam persentase x, y)
+    const MAP_SLOTS = [
+      // ZONA HULU (Kiri: Lereng Bukit Barisan)
+      { id: 'hulu-1', zone: 'hulu', label: 'Lereng Atas', x: 10.5, y: 46 },
+      { id: 'hulu-2', zone: 'hulu', label: 'Lembah Hulu', x: 21.5, y: 58 },
+      { id: 'hulu-3', zone: 'hulu', label: 'Pos Pantau Hulu', x: 11.5, y: 74 },
+
+      // ZONA TENGAH (Tengah: Perkotaan Nanggalo - Air Tawar)
+      { id: 'tengah-1', zone: 'tengah', label: 'Permukiman Kota', x: 40.5, y: 55 },
+      { id: 'tengah-2', zone: 'tengah', label: 'Bantaran Sungai', x: 52.5, y: 74 },
+      { id: 'tengah-3', zone: 'tengah', label: 'Koridor Drainase', x: 60.5, y: 54 },
+
+      // ZONA HILIR (Kanan: Muara Batang Arau - Pantai Padang)
+      { id: 'hilir-1', zone: 'hilir', label: 'Muara Sungai', x: 76.5, y: 69 },
+      { id: 'hilir-2', zone: 'hilir', label: 'Garis Pesisir', x: 88.5, y: 55 },
+      { id: 'hilir-3', zone: 'hilir', label: 'Kawasan Pantai', x: 87.5, y: 77 }
+    ];
+
+    // Dek Kartu Strategi Mitigasi (Memadukan Struktural, Ekologis, Non-Struktural & Kartu Jebakan)
+    // Catatan Pedagogis: Kartu jebakan diberi label netral ("Pembangunan" / "Struktural")
+    // agar siswa wajib berpikir kritis geografis sebelum memasangnya!
+    const STRATEGY_CARDS = [
+      // ---------- ZONA HULU ----------
+      {
+        id: 'reforestasi',
+        zone: 'hulu',
+        name: 'Reforestasi Bukit Barisan',
+        icon: '🌲',
+        cost: 15,
+        category: 'Struktural-Ekologis',
+        catClass: 'tag-ekologis',
+        isNonStructural: false,
+        isTrap: false,
+        desc: 'Menanam hutan lindung & vegetasi berakar kuat untuk menahan limpasan permukaan.',
+        effects: { hulu: 35, drainase: 6, safety: 10 },
+        visualType: 'trees'
+      },
+      {
+        id: 'embung',
+        zone: 'hulu',
+        name: 'Embung / Kolam Retensi',
+        icon: '🏞️',
+        cost: 20,
+        category: 'Struktural',
+        catClass: 'tag-struktural',
+        isNonStructural: false,
+        isTrap: false,
+        desc: 'Menampung puncak debit hujan di lembah hulu sebelum meluncur ke kota.',
+        effects: { hulu: 32, drainase: 10, safety: 8 },
+        visualType: 'pond'
+      },
+      {
+        id: 'ews-hulu',
+        zone: 'hulu',
+        name: 'EWS Sensor Hujan Hulu',
+        icon: '📡',
+        cost: 10,
+        category: 'Non-Struktural',
+        catClass: 'tag-nonstruktural',
+        isNonStructural: true,
+        isTrap: false,
+        desc: 'Peringatan dini otomatis dari hulu Batang Kuranji agar warga siaga sebelum air tiba.',
+        effects: { hulu: 8, drainase: 2, safety: 24 },
+        visualType: 'ews'
+      },
+      {
+        id: 'vila-beton',
+        zone: 'hulu',
+        name: 'Kawasan Vila Beton Lereng',
+        icon: '🏨',
+        cost: 10,
+        category: 'Pembangunan',
+        catClass: 'tag-pembangunan',
+        isNonStructural: false,
+        isTrap: true,
+        trapMsg: 'Alih fungsi lereng Bukit Barisan menjadi vila beton menghilangkan resapan dan melipatgandakan banjir bandang ke kota!',
+        desc: 'Membuka lereng bukit menjadi kompleks vila wisata dan lahan parkir beraspal.',
+        effects: { hulu: -28, drainase: -12, safety: -14 },
+        visualType: 'villa'
+      },
+
+      // ---------- ZONA TENGAH ----------
+      {
+        id: 'rth-resapan',
+        zone: 'tengah',
+        name: 'Sumur Resapan & RTH',
+        icon: '🌳',
+        cost: 15,
+        category: 'Struktural-Ekologis',
+        catClass: 'tag-ekologis',
+        isNonStructural: false,
+        isTrap: false,
+        desc: 'Memperbanyak ruang terbuka hijau dan lubang biopori di permukiman & kampus.',
+        effects: { hulu: 10, drainase: 24, safety: 10 },
+        visualType: 'park'
+      },
+      {
+        id: 'normalisasi',
+        zone: 'tengah',
+        name: 'Normalisasi & Pengerukan',
+        icon: '🚧',
+        cost: 20,
+        category: 'Struktural',
+        catClass: 'tag-struktural',
+        isNonStructural: false,
+        isTrap: false,
+        desc: 'Memperdalam alur sungai Batang Kuranji dan memperlebar saluran drainase utama.',
+        effects: { hulu: 0, drainase: 28, safety: 8 },
+        visualType: 'canal'
+      },
+      {
+        id: 'perda-sampah',
+        zone: 'tengah',
+        name: 'Perda Sempadan & Bank Sampah',
+        icon: '📜',
+        cost: 10,
+        category: 'Non-Struktural',
+        catClass: 'tag-nonstruktural',
+        isNonStructural: true,
+        isTrap: false,
+        desc: 'Menjaga zona sempadan sungai dan edukasi warga agar drainase bebas sampah.',
+        effects: { hulu: 4, drainase: 16, safety: 20 },
+        visualType: 'sign'
+      },
+      {
+        id: 'betonisasi',
+        zone: 'tengah',
+        name: 'Betonisasi Total Lahan',
+        icon: '🧱',
+        cost: 10,
+        category: 'Struktural',
+        catClass: 'tag-pembangunan',
+        isNonStructural: false,
+        isTrap: true,
+        trapMsg: 'Betonisasi total menutup pori tanah perkotaan sehingga air hujan 100% menjadi genangan permukaan!',
+        desc: 'Menutup seluruh halaman dan tanah kosong kota dengan beton agar terlihat rapi.',
+        effects: { hulu: -8, drainase: -24, safety: -12 },
+        visualType: 'concrete'
+      },
+      {
+        id: 'permukiman-bantaran',
+        zone: 'tengah',
+        name: 'Perumahan Bantaran Sungai',
+        icon: '🏚️',
+        cost: 5,
+        category: 'Pembangunan',
+        catClass: 'tag-pembangunan',
+        isNonStructural: false,
+        isTrap: true,
+        trapMsg: 'Permukiman di bantaran sungai menyempitkan badan sungai dan menempatkan warga langsung di jalur luapan banjir!',
+        desc: 'Memanfaatkan tepian sungai untuk hunian padat berbiaya sangat murah.',
+        effects: { hulu: 0, drainase: -20, safety: -26 },
+        visualType: 'shacks'
+      },
+
+      // ---------- ZONA HILIR & MUARA ----------
+      {
+        id: 'pompa-pintu',
+        zone: 'hilir',
+        name: 'Pompa Banjir & Pintu Air',
+        icon: '⚙️',
+        cost: 20,
+        category: 'Struktural',
+        catClass: 'tag-struktural',
+        isNonStructural: false,
+        isTrap: false,
+        desc: 'Menahan dorongan pasang laut sekaligus memompa air genangan kota keluar ke laut.',
+        effects: { hulu: 0, drainase: 26, safety: 12 },
+        visualType: 'pump'
+      },
+      {
+        id: 'mangrove',
+        zone: 'hilir',
+        name: 'Sabuk Mangrove & Tanggul',
+        icon: '🌿',
+        cost: 15,
+        category: 'Struktural-Ekologis',
+        catClass: 'tag-ekologis',
+        isNonStructural: false,
+        isTrap: false,
+        desc: 'Meredam energi gelombang pasang di muara sekaligus menstabilkan garis pantai.',
+        effects: { hulu: 5, drainase: 14, safety: 16 },
+        visualType: 'mangrove'
+      },
+      {
+        id: 'evakuasi-ksb',
+        zone: 'hilir',
+        name: 'Jalur Evakuasi & KSB Pesisir',
+        icon: '🚨',
+        cost: 10,
+        category: 'Non-Struktural',
+        catClass: 'tag-nonstruktural',
+        isNonStructural: true,
+        isTrap: false,
+        desc: 'Pemasangan rambu jalur evakuasi & pelatihan Kelompok Siaga Bencana warga pantai.',
+        effects: { hulu: 0, drainase: 2, safety: 24 },
+        visualType: 'evac'
+      },
+      {
+        id: 'tanggul-tertutup',
+        zone: 'hilir',
+        name: 'Tanggul Beton Penuh Tanpa Pompa',
+        icon: '🪨',
+        cost: 15,
+        category: 'Struktural',
+        catClass: 'tag-pembangunan',
+        isNonStructural: false,
+        isTrap: true,
+        trapMsg: 'Tanggul beton penuh tanpa pintu air/pompa memang menahan laut, tetapi MENJEBAK air hujan dari Kota Padang (efek backwater) sehingga Zona Tengah makin tergenang!',
+        desc: 'Tembok beton tinggi menutup penuh garis pantai tanpa saluran pompa keluar.',
+        effects: { hulu: 0, drainase: -22, safety: -10 },
+        visualType: 'wall'
+      }
+    ];
+
+    // 3 Kasus Cepat untuk Fase A (Aksi Mitigasi Nyata: Angkat Kartu S / N)
+    const QUIZ_CASES = [
+      {
+        q: 'Pemerintah Kota Padang membangun Kolam Retensi dan Stasiun Pompa Banjir di dekat muara untuk mempercepat surutnya genangan saat laut pasang.',
+        ans: 'S',
+        explain: 'Benar! Kolam retensi dan pompa banjir merupakan rekayasa fisik/infrastruktur untuk mengendalikan aliran air secara langsung, sehingga termasuk Mitigasi STRUKTURAL.'
+      },
+      {
+        q: 'Warga bersama pelajar di Air Tawar membentuk Bank Sampah, mematuhi Perda larangan membangun di sempadan sungai, dan rutin latihan simulasi evakuasi KSB.',
+        ans: 'N',
+        explain: 'Tepat! Edukasi masyarakat, penegakan regulasi tata ruang (Perda), dan kesiapsiagaan warga merupakan upaya penguatan kapasitas manusia/kebijakan, yakni Mitigasi NON-STRUKTURAL.'
+      },
+      {
+        q: 'BPBD memasang sensor peringatan dini curah hujan (Early Warning System) di hulu Sungai Batang Kuranji yang mengirim notifikasi otomatis ke gawai warga sebelum air meluap.',
+        ans: 'N',
+        explain: 'Benar! Meskipun memakai alat sensor, sistem peringatan dini (EWS) bertujuan memberi informasi dan waktu penyelamatan diri—bukan menahan air secara fisik—sehingga dikategorikan sebagai Mitigasi NON-STRUKTURAL.'
+      }
+    ];
+
+    /**
+     * 3. APPLICATION STATE
+     */
+    const state = {
+      activeZone: 'hulu',
+      selectedCardId: null,
+      placements: {}, // { slotId: cardId }
+      budgetSpent: 0,
+      isSimulating: false,
+      simProgress: 0,
+      simMode: 'normal', // 'normal' | 'baseline'
+      currentMetrics: { hulu: 25, drainase: 28, safety: 30 },
+      targetFlood: { hulu: 0, tengah: 0, hilir: 0 },
+      visualFlood: { hulu: 0, tengah: 0, hilir: 0 },
+      tideLevel: 0,
+      stormIntensity: 0,
+      lightningFlash: 0,
+      history: [],
+      quizIndex: 0,
+      quizAnswered: false,
+      raindrops: [],
+      clouds: [],
+      wavesPhase: 0
+    };
+
+    // DOM References
+    const canvas = document.getElementById('padangCanvas');
+    const ctx = canvas.getContext('2d');
+    const stageContainer = document.getElementById('stageContainer');
+    const slotsLayer = document.getElementById('slotsLayer');
+    const cardsGrid = document.getElementById('cardsGrid');
+    const budgetDisplay = document.getElementById('budgetDisplay');
+    const budgetPill = document.getElementById('budgetPill');
+    const simBanner = document.getElementById('simBanner');
+    const simBannerText = document.getElementById('simBannerText');
+    const toastBox = document.getElementById('toastBox');
+
+    let toastTimer = null;
+
+    /* =========================================================================
+       4. HELPER UTILITIES
+       ========================================================================= */
+    function getCard(id) {
+      return STRATEGY_CARDS.find(c => c.id === id);
+    }
+
+    function getSlot(id) {
+      return MAP_SLOTS.find(s => s.id === id);
+    }
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, Math.round(val)));
+    }
+
+    function showToast(msg, type = 'info') {
+      toastBox.textContent = msg;
+      toastBox.className = 'toast-box show' + (type === 'error' ? ' toast-error' : type === 'success' ? ' toast-success' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.remove('show');
+      }, 3200);
+    }
+
+    function setActivePhase(phaseKey) {
+      document.querySelectorAll('.siaga-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.phase === phaseKey);
+      });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* =========================================================================
+       5. SIMULATION ENGINE (INTERELASI HULU–TENGAH–HILIR & STRUKTURAL–NONSTRUKTURAL)
+       ========================================================================= */
+    function evaluateConfiguration(placementsMap, isBaseline = false) {
+      const placedIds = isBaseline ? [] : Object.values(placementsMap);
+      const placedCards = placedIds.map(getCard).filter(Boolean);
+
+      // Baseline initial values (Kota Padang tanpa intervensi mitigasi)
+      let hulu = 22;
+      let drainase = 24;
+      let safety = 26;
+
+      let nonStructCount = 0;
+      let structCount = 0;
+      const trapsFound = [];
+      const zonesUsed = { hulu: 0, tengah: 0, hilir: 0 };
+
+      placedCards.forEach(card => {
+        hulu += card.effects.hulu;
+        drainase += card.effects.drainase;
+        safety += card.effects.safety;
+        zonesUsed[card.zone]++;
+
+        if (card.isNonStructural) nonStructCount++;
+        else structCount++;
+
+        if (card.isTrap) trapsFound.push(card);
+      });
+
+      const diagnostics = [];
+
+      // 1. Cek Kartu Jebakan (Analisis Kritis)
+      trapsFound.forEach(t => {
+        diagnostics.push({ type: 'bad', text: `⚠️ Kesalahan Tata Ruang (${t.name}): ${t.trapMsg}` });
+      });
+
+      // 2. Hukum Interelasi Hulu -> Tengah (Banjir Kiriman Bukit Barisan)
+      const huluPreClamp = hulu;
+      if (huluPreClamp < 55) {
+        const penalty = Math.round((55 - huluPreClamp) * 0.45);
+        drainase -= penalty;
+        safety -= Math.round(penalty * 0.4);
+        diagnostics.push({
+          type: 'bad',
+          text: '⛰️➡️🏙️ Interelasi Hulu–Tengah: Daya serap Bukit Barisan terlalu rendah! Banjir kiriman berdebit tinggi meluncur deras dan membebani drainase Kota Padang.'
+        });
+      } else if (huluPreClamp >= 75) {
+        diagnostics.push({
+          type: 'good',
+          text: '🌲 Hulu Terkendali: Kombinasi resapan dan penahan debit di lereng Bukit Barisan berhasil meredam banjir kiriman ke perkotaan.'
+        });
+      }
+
+      // 3. Hukum Interelasi Hilir -> Tengah (Pasang Samudra Hindia & Efek Backwater)
+      const hasPump = placedIds.includes('pompa-pintu');
+      const hasMangrove = placedIds.includes('mangrove');
+      const hasClosedWall = placedIds.includes('tanggul-tertutup');
+
+      if (hasClosedWall) {
+        drainase -= 14;
+        diagnostics.push({
+          type: 'bad',
+          text: '🌊⬅️🏙️ Efek Backwater (Jebakan Air): Tanggul beton penuh tanpa pompa memblokir keluarnya air hujan kota saat pasang laut, memicu genangan tinggi di Zona Tengah.'
+        });
+      } else if (!hasPump && !hasMangrove) {
+        drainase -= 18;
+        safety -= 12;
+        diagnostics.push({
+          type: 'bad',
+          text: '🌊 Interelasi Hilir–Tengah: Tidak ada pengendali pasang di Muara Batang Arau/Pantai Padang. Air pasang Samudra Hindia mendorong balik aliran sungai ke dalam kota!'
+        });
+      } else if (hasPump && hasMangrove) {
+        drainase += 8;
+        safety += 6;
+        diagnostics.push({
+          type: 'good',
+          text: '🌊 Hilir Tangguh: Sinergi Pompa/Pintu Air dan Sabuk Mangrove mampu menahan rob pasang tinggi sekaligus memompa genangan kota ke laut.'
+        });
+      } else if (!hasPump) {
+        diagnostics.push({
+          type: 'warn',
+          text: '🌊 Catatan Zona Hilir: Sabuk mangrove membantu meredam gelombang, namun saat hujan ekstrem + pasang tinggi, kota sangat terbantu jika ditambah Pompa Banjir & Pintu Air.'
+        });
+      }
+
+      // 4. Aturan Sinergi Struktural vs Non-Struktural (Productive Failure!)
+      if (!isBaseline && placedCards.length > 0 && nonStructCount === 0) {
+        if (safety > 66) safety = 66;
+        if (drainase > 72) drainase = 72;
+        diagnostics.push({
+          type: 'warn',
+          text: '📜 Sinergi Belum Lengkap (Struktural Murni): Infrastruktur fisik saja tidak cukup! Tanpa mitigasi Non-Struktural (EWS Hulu, Perda Sempadan/Bank Sampah, atau Jalur Evakuasi KSB), saluran rawan tersumbat sampah dan warga terlambat menyelamatkan diri.'
+        });
+      } else if (nonStructCount >= 2 && structCount >= 3 && trapsFound.length === 0) {
+        safety += 10;
+        diagnostics.push({
+          type: 'good',
+          text: '🤝 Sinergi Struktural + Non-Struktural Optimal: Infrastruktur pengendali air didukung penuh oleh kesiapsiagaan warga, regulasi sempadan, dan peringatan dini.'
+        });
+      } else if (nonStructCount === 1 && placedCards.length >= 3) {
+        diagnostics.push({
+          type: 'warn',
+          text: '📢 Penguatan Non-Struktural: Sudah ada 1 langkah non-struktural, namun melengkapinya di zona lain (misal EWS Hulu + Perda Sampah atau Jalur Evakuasi) akan mendongkrak keselamatan warga.'
+        });
+      }
+
+      // 5. Cek Keseimbangan 3 Zona
+      if (!isBaseline) {
+        if (zonesUsed.hulu === 0) diagnostics.push({ type: 'warn', text: '⛰️ Zona Hulu masih kosong. Libatkan Tim Hulu untuk memasang strategi resapan!' });
+        if (zonesUsed.tengah === 0) diagnostics.push({ type: 'warn', text: '🏙️ Zona Tengah masih kosong. Libatkan Tim Tengah untuk menata drainase dan sempadan!' });
+        if (zonesUsed.hilir === 0) diagnostics.push({ type: 'warn', text: '🌊 Zona Hilir masih kosong. Libatkan Tim Hilir untuk melindungi muara dari pasang laut!' });
+      } else {
+        diagnostics.unshift({
+          type: 'bad',
+          text: '🚨 KONDISI BASELINE (TANPA MITIGASI): Hujan 4 jam dari Bukit Barisan dan pasang tinggi Samudra Hindia menjepit Kota Padang dari dua arah secara bersamaan!'
+        });
+      }
+
+      // Final clamped scores
+      const finalHulu = clamp(hulu, 5, 100);
+      const finalDrainase = clamp(drainase, 5, 100);
+      const finalSafety = clamp(safety, 5, 100);
+
+      // Determine City Status
+      let status = 'DARURAT BANJIR';
+      let statusKey = 'darurat';
+      const isTangguh = (
+        !isBaseline &&
+        finalHulu >= 75 &&
+        finalDrainase >= 75 &&
+        finalSafety >= 80 &&
+        nonStructCount >= 2 &&
+        trapsFound.length === 0 &&
+        zonesUsed.hulu >= 1 &&
+        zonesUsed.tengah >= 1 &&
+        zonesUsed.hilir >= 1
+      );
+
+      if (isTangguh) {
+        status = 'PADANG KOTA TANGGUH';
+        statusKey = 'tangguh';
+      } else if (finalHulu >= 50 && finalDrainase >= 50 && finalSafety >= 55) {
+        status = 'SIAGA (PERLU REDESAIN)';
+        statusKey = 'siaga';
+      }
+
+      // Compute flood depth visuals per zone (0 = kering aman, 1 = banjir parah)
+      const floodHulu = clamp(100 - finalHulu, 0, 100) / 100;
+      const floodTengah = clamp(100 - finalDrainase, 0, 100) / 100;
+      const hilirResilience = (hasPump ? 45 : 0) + (hasMangrove ? 30 : 0) + (placedIds.includes('evakuasi-ksb') ? 15 : 0) - (hasClosedWall ? 35 : 0) + 15;
+      const floodHilir = clamp(100 - hilirResilience, 8, 95) / 100;
+
+      return {
+        hulu: finalHulu,
+        drainase: finalDrainase,
+        safety: finalSafety,
+        status,
+        statusKey,
+        isTangguh,
+        diagnostics,
+        flood: { hulu: floodHulu, tengah: floodTengah, hilir: floodHilir },
+        nonStructCount,
+        structCount,
+        budgetUsed: isBaseline ? 0 : state.budgetSpent
+      };
+    }
+
+    function updateLivePreviewMetrics() {
+      const preview = evaluateConfiguration(state.placements, false);
+      renderMetricsHUD(preview.hulu, preview.drainase, preview.safety);
+
+      // Update counters
+      const counts = { hulu: 0, tengah: 0, hilir: 0 };
+      let sCount = 0;
+      let nsCount = 0;
+      Object.entries(state.placements).forEach(([slotId, cardId]) => {
+        const slot = getSlot(slotId);
+        const card = getCard(cardId);
+        if (slot) counts[slot.zone]++;
+        if (card) {
+          if (card.isNonStructural) nsCount++;
+          else sCount++;
+        }
+      });
+
+      document.getElementById('countHulu').textContent = `${counts.hulu}/3`;
+      document.getElementById('countTengah').textContent = `${counts.tengah}/3`;
+      document.getElementById('countHilir').textContent = `${counts.hilir}/3`;
+      document.getElementById('statStruk').textContent = sCount;
+      document.getElementById('statNonStruk').textContent = nsCount;
+
+      const remaining = MAX_BUDGET - state.budgetSpent;
+      budgetDisplay.textContent = `${remaining} / ${MAX_BUDGET} Poin`;
+      budgetPill.classList.toggle('low', remaining <= 20);
+    }
+
+    function getMetricColor(val) {
+      if (val >= 75) return '#10b981';
+      if (val >= 50) return '#f59e0b';
+      return '#e11d48';
+    }
+
+    function renderMetricsHUD(hulu, drainase, safety) {
+      const items = [
+        { val: hulu, elVal: 'valHulu', elBar: 'barHulu' },
+        { val: drainase, elVal: 'valDrainase', elBar: 'barDrainase' },
+        { val: safety, elVal: 'valSafety', elBar: 'barSafety' }
+      ];
+      items.forEach(item => {
+        const color = getMetricColor(item.val);
+        const vEl = document.getElementById(item.elVal);
+        const bEl = document.getElementById(item.elBar);
+        vEl.textContent = `${item.val}%`;
+        vEl.style.color = color;
+        bEl.style.width = `${item.val}%`;
+        bEl.style.background = color;
+      });
+    }
+
+    /* =========================================================================
+       6. UI RENDERING: SLOTS & STRATEGY DECK (TOUCH + DRAG-AND-DROP)
+       ========================================================================= */
+    function renderSlots() {
+      slotsLayer.innerHTML = '';
+      const selectedCard = state.selectedCardId ? getCard(state.selectedCardId) : null;
+
+      MAP_SLOTS.forEach(slot => {
+        const el = document.createElement('div');
+        const placedCardId = state.placements[slot.id];
+        const placedCard = placedCardId ? getCard(placedCardId) : null;
+
+        el.className = `map-slot zone-${slot.zone}`;
+        el.dataset.slotId = slot.id;
+        el.style.left = `${slot.x}%`;
+        el.style.top = `${slot.y}%`;
+
+        if (placedCard) {
+          el.classList.add('filled');
+          el.innerHTML = `
+            <button class="slot-remove-btn" title="Hapus strategi ini" aria-label="Hapus ${placedCard.name}">✕</button>
+            <div class="slot-card-icon">${placedCard.icon}</div>
+            <div class="slot-card-name">${placedCard.name}</div>
+            <span class="slot-card-tag ${placedCard.catClass}">${placedCard.category}</span>
+          `;
+          el.querySelector('.slot-remove-btn').addEventListener('click', e => {
+            e.stopPropagation();
+            if (state.isSimulating) return;
+            removeCardFromSlot(slot.id);
+          });
+        } else {
+          el.innerHTML = `
+            <div class="slot-empty-plus">+</div>
+            <div class="slot-empty-label">${slot.label}</div>
+          `;
+        }
+
+        // Highlight valid slots if a card is currently selected via tap
+        if (selectedCard && selectedCard.zone === slot.zone) {
+          el.classList.add('compatible-highlight');
+        }
+
+        // Click / Tap to Place or Switch Zone Tab
+        el.addEventListener('click', () => {
+          if (state.isSimulating) return;
+          if (state.selectedCardId) {
+            placeCardInSlot(state.selectedCardId, slot.id);
+          } else {
+            // Focus the corresponding zone tab so students see options for this slot
+            switchZoneTab(slot.zone);
+            SoundFX.click();
+            showToast(`Menampilkan strategi untuk ${slot.label}. Ketuk kartu di bawah lalu ketuk slot ini!`, 'info');
+          }
+        });
+
+        // HTML5 Drag-and-Drop Support (for Desktop & Interactive Whiteboards)
+        el.addEventListener('dragover', e => {
+          e.preventDefault();
+          if (!state.isSimulating) el.classList.add('drag-over');
+        });
+        el.addEventListener('dragleave', () => {
+          el.classList.remove('drag-over');
+        });
+        el.addEventListener('drop', e => {
+          e.preventDefault();
+          el.classList.remove('drag-over');
+          if (state.isSimulating) return;
+          const cardId = e.dataTransfer.getData('text/plain');
+          if (cardId) placeCardInSlot(cardId, slot.id);
+        });
+
+        slotsLayer.appendChild(el);
+      });
+    }
+
+    function renderDeck() {
+      cardsGrid.innerHTML = '';
+      const zoneCards = STRATEGY_CARDS.filter(c => c.zone === state.activeZone);
+      const placedIds = Object.values(state.placements);
+
+      zoneCards.forEach(card => {
+        const isUsed = placedIds.includes(card.id);
+        const isSelected = state.selectedCardId === card.id;
+
+        const el = document.createElement('div');
+        el.className = 'strategy-card' + (isUsed ? ' placed-used' : '') + (isSelected ? ' selected' : '');
+        el.draggable = !isUsed && !state.isSimulating;
+        el.dataset.cardId = card.id;
+
+        el.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="card-icon-title">
+                <span class="card-icon">${card.icon}</span>
+                <span class="card-name">${card.name}</span>
+              </div>
+              <span class="card-cost">${card.cost} Poin</span>
+            </div>
+            <p class="card-desc">${card.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-cat-badge ${card.catClass}">${card.category}</span>
+            <span class="card-status-txt">${isUsed ? '✓ Terpasang' : isSelected ? '👆 Ketuk Slot Peta' : 'Ketuk / Seret'}</span>
+          </div>
+        `;
+
+        if (!isUsed) {
+          el.addEventListener('click', () => {
+            if (state.isSimulating) return;
+            SoundFX.click();
+            state.selectedCardId = (state.selectedCardId === card.id) ? null : card.id;
+            setActivePhase('A1');
+            renderDeck();
+            renderSlots();
+          });
+
+          el.addEventListener('dragstart', e => {
+            if (state.isSimulating) {
+              e.preventDefault();
+              return;
+            }
+            e.dataTransfer.setData('text/plain', card.id);
+            state.selectedCardId = card.id;
+            renderSlots();
+          });
+
+          el.addEventListener('dragend', () => {
+            state.selectedCardId = null;
+            renderDeck();
+            renderSlots();
+          });
+        }
+
+        cardsGrid.appendChild(el);
+      });
+    }
+
+    function placeCardInSlot(cardId, slotId) {
+      const card = getCard(cardId);
+      const slot = getSlot(slotId);
+      if (!card || !slot) return;
+
+      // Zone compatibility validation
+      if (card.zone !== slot.zone) {
+        SoundFX.error();
+        const zName = card.zone === 'hulu' ? 'Zona Hulu (Bukit Barisan)' : card.zone === 'tengah' ? 'Zona Tengah (Kota Padang)' : 'Zona Hilir (Pesisir Pantai)';
+        showToast(`Strategi "${card.name}" khusus untuk ${zName}. Letakkan di slot yang sesuai!`, 'error');
+        return;
+      }
+
+      // Check duplicate placement
+      const alreadyPlaced = Object.values(state.placements).includes(cardId);
+      if (alreadyPlaced) {
+        SoundFX.error();
+        showToast(`Strategi "${card.name}" sudah terpasang di peta.`, 'error');
+        return;
+      }
+
+      // Refund if replacing existing card in this slot
+      const existingCardId = state.placements[slotId];
+      const refund = existingCardId ? getCard(existingCardId).cost : 0;
+      const newBudgetSpent = state.budgetSpent - refund + card.cost;
+
+      if (newBudgetSpent > MAX_BUDGET) {
+        SoundFX.error();
+        showToast(`Anggaran APBD tidak cukup! Butuh ${card.cost} poin, sisa ${MAX_BUDGET - state.budgetSpent + refund} poin.`, 'error');
+        return;
+      }
+
+      state.placements[slotId] = cardId;
+      state.budgetSpent = newBudgetSpent;
+      state.selectedCardId = null;
+
+      // Reset visual flood subtly when redesigning
+      state.visualFlood = { hulu: 0, tengah: 0, hilir: 0 };
+      state.tideLevel = 0;
+
+      SoundFX.place();
+      setActivePhase('A1');
+      updateLivePreviewMetrics();
+      renderSlots();
+      renderDeck();
+      showToast(`✓ "${card.name}" dipasang di ${slot.label}!`, 'success');
+    }
+
+    function removeCardFromSlot(slotId) {
+      const cardId = state.placements[slotId];
+      if (!cardId) return;
+      const card = getCard(cardId);
+      delete state.placements[slotId];
+      state.budgetSpent = Math.max(0, state.budgetSpent - (card ? card.cost : 0));
+      state.visualFlood = { hulu: 0, tengah: 0, hilir: 0 };
+      state.tideLevel = 0;
+
+      SoundFX.remove();
+      updateLivePreviewMetrics();
+      renderSlots();
+      renderDeck();
+    }
+
+    function switchZoneTab(zone) {
+      state.activeZone = zone;
+      state.selectedCardId = null;
+      document.querySelectorAll('.zone-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.zone === zone);
+      });
+      renderDeck();
+      renderSlots();
+    }
+
+    function resetAllPlacements() {
+      if (state.isSimulating) return;
+      state.placements = {};
+      state.budgetSpent = 0;
+      state.selectedCardId = null;
+      state.visualFlood = { hulu: 0, tengah: 0, hilir: 0 };
+      state.tideLevel = 0;
+      SoundFX.remove();
+      updateLivePreviewMetrics();
+      renderSlots();
+      renderDeck();
+      showToast('Peta dikosongkan. Siap menyusun ulang strategi tata ruang!', 'info');
+    }
+
+    /* =========================================================================
+       7. STORM SIMULATION EXECUTION & REPORT MODAL
+       ========================================================================= */
+    function runSimulation(isBaseline = false) {
+      if (state.isSimulating) return;
+
+      if (!isBaseline && Object.keys(state.placements).length === 0) {
+        SoundFX.error();
+        showToast('Pasang minimal 1 strategi di peta dulu, atau gunakan tombol "Baseline" untuk demo tanpa mitigasi!', 'error');
+        return;
+      }
+
+      closeModal('welcomeModal');
+      closeModal('reportModal');
+
+      state.isSimulating = true;
+      state.simMode = isBaseline ? 'baseline' : 'normal';
+      state.simProgress = 0;
+      state.selectedCardId = null;
+      renderSlots();
+      renderDeck();
+
+      const result = evaluateConfiguration(state.placements, isBaseline);
+      state.targetFlood = result.flood;
+
+      // UI Lock & Banner
+      document.getElementById('btnSimulate').disabled = true;
+      simBannerText.textContent = isBaseline
+        ? '⚠️ DEMO BASELINE (TANPA MITIGASI): HUJAN 4 JAM + PASANG LAUT MENJEPIT PADANG!'
+        : '⛈️ UJI HUJAN EKSTREM 4 JAM + PASANG SAMUDRA HINDIA BERLANGSUNG...';
+      simBanner.classList.add('show');
+
+      setActivePhase(isBaseline ? 'S' : 'G');
+      SoundFX.startStorm(5.0);
+
+      const startTime = performance.now();
+      const durationMs = 4800;
+
+      function stepSim(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+        state.simProgress = t;
+
+        // Storm intensity ramps up quickly, stays peak, then eases slightly at end
+        state.stormIntensity = t < 0.15 ? t / 0.15 : t > 0.88 ? (1 - t) / 0.12 : 1;
+
+        // Ocean tide rises smoothly
+        state.tideLevel = Math.sin(Math.min(1, t * 1.25) * (Math.PI / 2));
+
+        // Flood levels rise progressively: Hulu first -> Hilir tide -> Tengah pinch!
+        const easeOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 2);
+        state.visualFlood.hulu = state.targetFlood.hulu * easeOut((t - 0.1) / 0.65);
+        state.visualFlood.hilir = state.targetFlood.hilir * easeOut((t - 0.18) / 0.65);
+        state.visualFlood.tengah = state.targetFlood.tengah * easeOut((t - 0.26) / 0.68);
+
+        // Occasional soft lightning flash
+        if (t > 0.2 && t < 0.78 && Math.random() < 0.025) {
+          state.lightningFlash = 0.75;
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(stepSim);
+        } else {
+          finishSimulation(result, isBaseline);
+        }
+      }
+
+      requestAnimationFrame(stepSim);
+    }
+
+    function finishSimulation(result, isBaseline) {
+      state.isSimulating = false;
+      state.stormIntensity = 0;
+      simBanner.classList.remove('show');
+      document.getElementById('btnSimulate').disabled = false;
+      SoundFX.stopStorm();
+
+      // Log into History
+      const label = isBaseline
+        ? 'Baseline (Tanpa Mitigasi)'
+        : `Uji Ke-${state.history.filter(h => !h.isBaseline).length + 1}`;
+
+      const entry = {
+        label,
+        isBaseline,
+        ...result
+      };
+      state.history.push(entry);
+
+      const btnHist = document.getElementById('btnHistory');
+      btnHist.disabled = false;
+      btnHist.textContent = `📊 Lihat Laporan & Perbandingan Uji (${state.history.length})`;
+
+      if (result.isTangguh) SoundFX.success();
+      else SoundFX.warning();
+
+      renderMetricsHUD(result.hulu, result.drainase, result.safety);
+      populateReportModal(entry);
+      openModal('reportModal');
+    }
+
+    function populateReportModal(entry) {
+      const header = document.getElementById('reportHeader');
+      header.className = `modal-head status-${entry.statusKey}`;
+      document.getElementById('reportTitle').textContent = `${entry.statusKey === 'tangguh' ? '🏆' : entry.statusKey === 'siaga' ? '⚠️' : '🚨'} ${entry.status}`;
+      document.getElementById('reportSubtitle').textContent = `${entry.label} • Anggaran Terpakai: ${entry.budgetUsed} / ${MAX_BUDGET} Poin APBD`;
+
+      // Show/Hide Victory Badge
+      document.getElementById('victoryBadge').style.display = entry.isTangguh ? 'flex' : 'none';
+
+      // Compare against previous attempt (if exists)
+      const prev = state.history.length >= 2 ? state.history[state.history.length - 2] : null;
+      const kpis = [
+        { label: '🌲 Daya Serap Hulu', val: entry.hulu, prev: prev ? prev.hulu : null },
+        { label: '🏙️ Kapasitas Drainase', val: entry.drainase, prev: prev ? prev.drainase : null },
+        { label: '🛡️ Keselamatan Warga', val: entry.safety, prev: prev ? prev.safety : null }
+      ];
+
+      const kpiContainer = document.getElementById('reportKpis');
+      kpiContainer.innerHTML = kpis.map(k => {
+        let deltaHtml = '<span class="kpi-delta delta-flat">Data Awal</span>';
+        if (k.prev !== null) {
+          const diff = k.val - k.prev;
+          if (diff > 0) deltaHtml = `<span class="kpi-delta delta-up">▲ +${diff}% vs sebelumnya</span>`;
+          else if (diff < 0) deltaHtml = `<span class="kpi-delta delta-down">▼ ${diff}% vs sebelumnya</span>`;
+          else deltaHtml = `<span class="kpi-delta delta-flat">Tetap (0%)</span>`;
+        }
+        return `
+          <div class="kpi-card">
+            <div class="kpi-label">${k.label}</div>
+            <div class="kpi-value" style="color:${getMetricColor(k.val)}">${k.val}%</div>
+            ${deltaHtml}
+          </div>
+        `;
+      }).join('');
+
+      // Diagnostics list
+      const diagUl = document.getElementById('reportDiagnostics');
+      diagUl.innerHTML = entry.diagnostics.map(d => `<li class="diag-item ${d.type}">${d.text}</li>`).join('');
+
+      // History Table
+      const histSec = document.getElementById('historySection');
+      const histBody = document.getElementById('historyTableBody');
+      if (state.history.length > 0) {
+        histSec.style.display = 'block';
+        histBody.innerHTML = state.history.map(h => `
+          <tr>
+            <td><strong>${h.label}</strong></td>
+            <td>${h.budgetUsed} Poin</td>
+            <td style="color:${getMetricColor(h.hulu)}; font-weight:800;">${h.hulu}%</td>
+            <td style="color:${getMetricColor(h.drainase)}; font-weight:800;">${h.drainase}%</td>
+            <td style="color:${getMetricColor(h.safety)}; font-weight:800;">${h.safety}%</td>
+            <td><strong>${h.status}</strong></td>
+          </tr>
+        `).join('');
+      } else {
+        histSec.style.display = 'none';
+      }
+    }
+
+    /* =========================================================================
+       8. QUIZ MODAL LOGIC (FASE A: CEK PAHAM KILAT KARTU S vs N)
+       ========================================================================= */
+    function renderQuiz() {
+      const item = QUIZ_CASES[state.quizIndex];
+      state.quizAnswered = false;
+      document.getElementById('quizStepTag').textContent = `KASUS ${state.quizIndex + 1} DARI ${QUIZ_CASES.length}`;
+      document.getElementById('quizQuestion').textContent = item.q;
+
+      const optS = document.getElementById('quizOptS');
+      const optN = document.getElementById('quizOptN');
+      optS.className = 'quiz-opt-btn';
+      optN.className = 'quiz-opt-btn';
+
+      const exp = document.getElementById('quizExplain');
+      exp.classList.remove('show');
+      exp.textContent = item.explain;
+
+      document.getElementById('btnQuizPrev').disabled = state.quizIndex === 0;
+      document.getElementById('btnQuizNext').textContent =
+        state.quizIndex === QUIZ_CASES.length - 1 ? '✅ Selesai Kuis' : 'Kasus Berikutnya ➡️';
+    }
+
+    function answerQuiz(choice) {
+      const item = QUIZ_CASES[state.quizIndex];
+      const optS = document.getElementById('quizOptS');
+      const optN = document.getElementById('quizOptN');
+      optS.className = 'quiz-opt-btn';
+      optN.className = 'quiz-opt-btn';
+
+      const chosenEl = choice === 'S' ? optS : optN;
+      const correctEl = item.ans === 'S' ? optS : optN;
+
+      if (choice === item.ans) {
+        chosenEl.classList.add('correct');
+        SoundFX.success();
+      } else {
+        chosenEl.classList.add('wrong');
+        correctEl.classList.add('correct');
+        SoundFX.error();
+      }
+      document.getElementById('quizExplain').classList.add('show');
+      state.quizAnswered = true;
+    }
+
+    /* =========================================================================
+       9. HTML5 CANVAS RENDERER: PENAMPANG SPASIAL KOTA PADANG (RESPONSIVE 2D)
+       ========================================================================= */
+    function initCanvasParticles() {
+      state.raindrops = [];
+      for (let i = 0; i < 140; i++) {
+        state.raindrops.push({
+          x: Math.random(),
+          y: Math.random(),
+          len: 12 + Math.random() * 14,
+          speed: 0.012 + Math.random() * 0.014
+        });
+      }
+      state.clouds = [
+        { x: 0.12, y: 0.16, r: 42, spd: 0.00018 },
+        { x: 0.36, y: 0.13, r: 52, spd: 0.00014 },
+        { x: 0.62, y: 0.17, r: 46, spd: 0.0002 },
+        { x: 0.85, y: 0.14, r: 38, spd: 0.00016 }
+      ];
+    }
+
+    function resizeCanvas() {
+      const rect = stageContainer.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawCloud(cx, cy, radius, darkness) {
+      const r = Math.round(255 - darkness * 155);
+      const g = Math.round(255 - darkness * 145);
+      const b = Math.round(255 - darkness * 125);
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.88)`;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.65, 0, Math.PI * 2);
+      ctx.arc(cx + radius * 0.55, cy - radius * 0.12, radius * 0.52, 0, Math.PI * 2);
+      ctx.arc(cx - radius * 0.52, cy + radius * 0.06, radius * 0.45, 0, Math.PI * 2);
+      ctx.arc(cx + radius * 0.15, cy + radius * 0.12, radius * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Draw Minangkabau Rumah Gonjong inspired building silhouette
+    function drawPadangHouse(x, y, scale, roofColor, wallColor) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      // Wall
+      ctx.fillStyle = wallColor;
+      ctx.fillRect(-16, -16, 32, 16);
+      // Windows
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(-10, -12, 6, 6);
+      ctx.fillRect(4, -12, 6, 6);
+      // Curved Gonjong Roof
+      ctx.fillStyle = roofColor;
+      ctx.beginPath();
+      ctx.moveTo(-24, -15);
+      ctx.quadraticCurveTo(-18, -28, -14, -30);
+      ctx.quadraticCurveTo(0, -18, 14, -30);
+      ctx.quadraticCurveTo(18, -28, 24, -15);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTree(x, y, scale) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(-2.5, -10, 5, 10);
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.arc(0, -16, 9, 0, Math.PI * 2);
+      ctx.arc(-6, -11, 7, 0, Math.PI * 2);
+      ctx.arc(6, -11, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawScene() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (w <= 0 || h <= 0) return;
+
+      state.wavesPhase += 0.045;
+      if (state.lightningFlash > 0) state.lightningFlash = Math.max(0, state.lightningFlash - 0.06);
+
+      ctx.clearRect(0, 0, w, h);
+
+      const storm = state.stormIntensity;
+      const placedIds = state.simMode === 'baseline' && state.isSimulating ? [] : Object.values(state.placements);
+
+      // Efek petir tetap berada di atas video latar.
+      if (state.lightningFlash > 0) {
+        ctx.fillStyle = `rgba(255, 255, 255, ${state.lightningFlash * 0.45})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Objek intervensi yang dipasang pengguna tetap ditampilkan.
+      if (placedIds.includes('reforestasi')) {
+        [[0.04,0.54],[0.08,0.58],[0.15,0.50],[0.18,0.64],[0.05,0.68],[0.25,0.65],[0.16,0.78],[0.23,0.76]].forEach(([tx, ty]) => drawTree(w * tx, h * ty, 1.05));
+      }
+      if (placedIds.includes('rth-resapan')) {
+        drawTree(w * 0.34, h * 0.66, 0.85);
+        drawTree(w * 0.48, h * 0.66, 0.9);
+        drawTree(w * 0.62, h * 0.66, 0.85);
+      }
+
+      // Normalisasi sungai
+      if (placedIds.includes('normalisasi')) {
+        ctx.save();
+        ctx.strokeStyle = storm > 0.2 ? '#92400e' : '#0284c7';
+        ctx.lineWidth = 26;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.16, h * 0.58);
+        ctx.bezierCurveTo(w * 0.32, h * 0.76, w * 0.52, h * 0.86, w * 0.82, h * 0.78);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Sabuk mangrove dan tanggul tertutup.
+      if (placedIds.includes('mangrove')) {
+        for (let i = 0; i < 5; i++) drawTree(w * (0.77 + i * 0.022), h * 0.67 + (i % 2) * 5, 0.75);
+      }
+      if (placedIds.includes('tanggul-tertutup')) {
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(w * 0.78, h * 0.58, 12, h * 0.28);
+      }
+
+      // Banjir hulu
+      if (state.visualFlood.hulu > 0.25) {
+        const alpha = Math.min(0.62, state.visualFlood.hulu * 0.65);
+        ctx.fillStyle = `rgba(180, 83, 9, ${alpha})`;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        ctx.lineTo(0, h * (0.95 - state.visualFlood.hulu * 0.22));
+        ctx.lineTo(w * 0.31, h * (0.92 - state.visualFlood.hulu * 0.20));
+        ctx.lineTo(w * 0.31, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Genangan kota
+      if (state.visualFlood.tengah > 0.18) {
+        const floodH = state.visualFlood.tengah * (h * 0.26);
+        const floodY = h - floodH;
+        const alpha = Math.min(0.75, 0.28 + state.visualFlood.tengah * 0.5);
+        ctx.fillStyle = state.visualFlood.tengah > 0.45
+          ? `rgba(146, 64, 14, ${alpha})`
+          : `rgba(14, 165, 233, ${alpha * 0.75})`;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.31, h);
+        for (let x = w * 0.31; x <= w * 0.72; x += 14) {
+          const rip = Math.sin(x * 0.04 + state.wavesPhase) * 3;
+          ctx.lineTo(x, floodY + rip);
+        }
+        ctx.lineTo(w * 0.72, h);
+        ctx.closePath();
+        ctx.fill();
+
+        if (state.visualFlood.tengah > 0.42) {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`⚠️ GENANGAN KOTA: ${Math.round(state.visualFlood.tengah * 180)} CM`, w * 0.51, floodY - 8);
+        }
+      }
+
+      // Inundasi hilir
+      if (state.visualFlood.hilir > 0.32) {
+        const alpha = Math.min(0.65, state.visualFlood.hilir * 0.65);
+        ctx.fillStyle = `rgba(3, 105, 161, ${alpha})`;
+        ctx.fillRect(w * 0.71, h * (0.94 - state.visualFlood.hilir * 0.24), w * 0.29, h * 0.3);
+      }
+
+      // Hujan selama simulasi
+      if (storm > 0.05) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(224, 242, 254, ${0.4 + storm * 0.4})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        state.raindrops.forEach(r => {
+          r.y += r.speed * (0.7 + storm * 1.4);
+          r.x += 0.0025;
+          if (r.y > 1) {
+            r.y = -0.05;
+            r.x = Math.random();
+          }
+          if (r.x > 1) r.x = 0;
+          const rx = r.x * w;
+          const ry = r.y * h;
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx + 4, ry + r.len);
+        });
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Watermark arah geografis tetap dipertahankan sebagai teks lapisan atas.
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('← TIMUR (Pegunungan Bukit Barisan)', 14, h - 10);
+      ctx.textAlign = 'center';
+      ctx.fillText('Aliran Batang Kuranji & Batang Arau', w * 0.50, h - 10);
+      ctx.textAlign = 'right';
+      ctx.fillText('BARAT (Samudra Hindia) →', w - 14, h - 10);
+      ctx.restore();
+    }
+
+    function animateLoop() {
+      drawScene();
+      requestAnimationFrame(animateLoop);
+    }
+
+    /* =========================================================================
+       10. EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    function bindEvents() {
+      // Zone Tabs
+      document.querySelectorAll('.zone-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          SoundFX.click();
+          switchZoneTab(tab.dataset.zone);
+        });
+      });
+
+      // S-I-A-G-A Phase Pills
+      document.querySelectorAll('.siaga-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          SoundFX.click();
+          setActivePhase(pill.dataset.phase);
+        });
+      });
+
+      // Main Action Buttons
+      document.getElementById('btnSimulate').addEventListener('click', () => runSimulation(false));
+      document.getElementById('btnBaseline').addEventListener('click', () => runSimulation(true));
+      document.getElementById('btnStartBaseline').addEventListener('click', () => runSimulation(true));
+      document.getElementById('btnReset').addEventListener('click', resetAllPlacements);
+
+      document.getElementById('btnHistory').addEventListener('click', () => {
+        if (state.history.length === 0) return;
+        SoundFX.click();
+        populateReportModal(state.history[state.history.length - 1]);
+        openModal('reportModal');
+      });
+
+      // Mute toggle
+      const btnMute = document.getElementById('btnMute');
+      btnMute.addEventListener('click', () => {
+        SoundFX.muted = !SoundFX.muted;
+        if (SoundFX.muted) SoundFX.stopStorm();
+        btnMute.textContent = SoundFX.muted ? '🔇' : '🔊';
+        showToast(SoundFX.muted ? 'Efek suara dinonaktifkan.' : 'Efek suara aktif.', 'info');
+      });
+
+      // Guide modal
+      document.getElementById('btnGuide').addEventListener('click', () => {
+        SoundFX.click();
+        openModal('welcomeModal');
+      });
+
+      // Quiz Modal Controls
+      const openQuiz = () => {
+        SoundFX.click();
+        setActivePhase('A2');
+        state.quizIndex = 0;
+        renderQuiz();
+        closeModal('reportModal');
+        openModal('quizModal');
+      };
+      document.getElementById('btnQuiz').addEventListener('click', openQuiz);
+      document.getElementById('btnOpenQuizFromReport').addEventListener('click', openQuiz);
+
+      document.getElementById('quizOptS').addEventListener('click', () => answerQuiz('S'));
+      document.getElementById('quizOptN').addEventListener('click', () => answerQuiz('N'));
+
+      document.getElementById('btnQuizPrev').addEventListener('click', () => {
+        if (state.quizIndex > 0) {
+          SoundFX.click();
+          state.quizIndex--;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById('btnQuizNext').addEventListener('click', () => {
+        SoundFX.click();
+        if (state.quizIndex < QUIZ_CASES.length - 1) {
+          state.quizIndex++;
+          renderQuiz();
+        } else {
+          closeModal('quizModal');
+          showToast('🎉 Cek Paham S vs. N selesai! Siap menyimpulkan pembelajaran.', 'success');
+        }
+      });
+
+      // Generic Modal Close buttons
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.click();
+          closeModal(btn.dataset.close);
+        });
+      });
+
+      // Responsive Canvas resize
+      window.addEventListener('resize', resizeCanvas);
+    }
+
+    // Boot Application cleanly after window load
+    window.onload = function () {
+      initCanvasParticles();
+      resizeCanvas();
+      bindEvents();
+      updateLivePreviewMetrics();
+      renderSlots();
+      renderDeck();
+      animateLoop();
+    };
+  </script>
+</body>
+</html>
